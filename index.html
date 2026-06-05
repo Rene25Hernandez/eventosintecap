@@ -7,48 +7,111 @@
  -->
 
  <!DOCTYPE html>
- <html lang="en">
- <head>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Eventos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Eventos INTECAP | Seminarios y Talleres</title>
+    <!-- Fuentes e iconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS compilado -->
     <link rel="stylesheet" href="css/styles.css">
- </head>
- <body>
-    
-    <header class="header">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <i class="fas fa-calendar-alt"></i>
         <h1>Eventos Disponibles</h1>
-    </header>
+        <p>Potencia tu conocimiento con nuestros seminarios y talleres</p>
+    </div>
+</header>
 
-    <main class="contenedor">
-        <section class="grid-eventos">
-            <div class="card">
-                <h3>Seminario de Desarrollo web</h3>
-                <p>Aprende sobre desarrollo web</p>
-                <button onclick="verDetalle('Desarrollo Web')">Ver más</button>
+<main class="contenedor">
+    <section class="grid-eventos">
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="card-img">
+                <i class="fas fa-code"></i>
             </div>
-            <div class="card">
+            <div class="card-info">
+                <h3>Seminario de Desarrollo Web</h3>
+                <p class="descripcion">Aprende las bases del desarrollo web moderno: HTML, CSS, JavaScript y buenas prácticas.</p>
+                <div class="meta">
+                    <span><i class="far fa-calendar"></i> 15 mayo, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Online</span>
+                </div>
+                <button class="btn-detalle" data-evento="Desarrollo Web">Ver más <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+            <div class="card-img">
+                <i class="fab fa-html5"></i>
+            </div>
+            <div class="card-info">
                 <h3>Taller de HTML5</h3>
-                <p>Aprende sobre los fundamentos semanticos</p>
-                <button onclick="verDetalle('Fundamentos HTML5')">Ver más</button>
+                <p class="descripcion">Domina la semántica, accesibilidad y las nuevas APIs de HTML5 para crear sitios increíbles.</p>
+                <div class="meta">
+                    <span><i class="far fa-calendar"></i> 22 mayo, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Presencial</span>
+                </div>
+                <button class="btn-detalle" data-evento="Fundamentos HTML5">Ver más <i class="fas fa-arrow-right"></i></button>
             </div>
-            <div class="card">
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="card-img">
+                <i class="fab fa-css3-alt"></i>
+            </div>
+            <div class="card-info">
                 <h3>Taller de CSS3</h3>
-                <p>Aprende sobre los fundamentos de hojas de estilo en cascada.</p>
-                <button onclick="verDetalle('Fundamentos CSS3')">Ver más</button>
+                <p class="descripcion">Flexbox, Grid, animaciones y diseño responsive. Lleva tus estilos al siguiente nivel.</p>
+                <div class="meta">
+                    <span><i class="far fa-calendar"></i> 29 mayo, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Online</span>
+                </div>
+                <button class="btn-detalle" data-evento="Fundamentos CSS3">Ver más <i class="fas fa-arrow-right"></i></button>
             </div>
-            <div class="card">
+        </div>
+        <!-- Card 4 -->
+        <div class="card">
+            <div class="card-img">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <div class="card-info">
                 <h3>Seminario de Frameworks</h3>
-                <p>Aprende sobre las arquitecturas de estas potentes técnologias.</p>
-                <button onclick="verDetalle('Fundamentos de los Frameworks')">Ver más</button>
+                <p class="descripcion">Introducción a React, Angular y Vue. Arquitecturas modernas para desarrollo ágil.</p>
+                <div class="meta">
+                    <span><i class="far fa-calendar"></i> 5 junio, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Presencial</span>
+                </div>
+                <button class="btn-detalle" data-evento="Fundamentos de los Frameworks">Ver más <i class="fas fa-arrow-right"></i></button>
             </div>
-        </section>        
-    </main>
+        </div>
+    </section>
+</main>
 
-    <footer class="footer">
-        <p>2026 Plataforma de Eventos INTECAP</p>
-    </footer>
+<footer class="footer">
+    <p>© 2026 Plataforma de Eventos INTECAP | Transformando el futuro digital</p>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
 
-    <script src="js/app.js"></script>
- </body>
- </html>
+<!-- Modal para detalles -->
+<div id="modal" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h2 id="modal-titulo">Detalles del Evento</h2>
+        <p id="modal-descripcion">Cargando información...</p>
+        <button id="modal-inscribir">Inscribirme ahora <i class="fas fa-check-circle"></i></button>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

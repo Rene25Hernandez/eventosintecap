@@ -1,6 +1,13 @@
-$color-primario: #001D4A;
-$color-secundario: #ECA400;
-$color-terciario: #006992;
-$color-beige: #EAF8BF;
+// Colores mejorados (manteniendo la esencia original)
+$color-primario: #0a1c3a;    // azul profundo
+$color-secundario: #f5b042;  // dorado
+$color-terciario: #1e6f5c;   // verde azulado (reemplaza al #006992)
+$color-beige: #f0f3e8;       // beige claro
+$color-acento: #e63946;      // rojo para acentos
+$color-gris-claro: #e9ecef;
+$color-blanco: #ffffff;
 
-$fuente: Arial;
+$fuente-principal: 'Inter', sans-serif;
+$sombra-suave: 0 10px 20px rgba(0,0,0,0.1);
+$sombra-hover: 0 20px 30px rgba(0,0,0,0.15);
+$transicion: all 0.3s ease;

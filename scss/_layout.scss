@@ -1,43 +1,244 @@
-body{
-    font-family: $fuente;
+* {
     margin: 0;
-    background-color: $color-primario;
+    padding: 0;
+    box-sizing: border-box;
 }
-.header{
-    @include flex-center;
-    background-color: $color-terciario;
+
+body {
+    font-family: $fuente-principal;
+    background: linear-gradient(135deg, $color-primario 0%, darken($color-primario, 5%) 100%);
     color: $color-beige;
-    padding: 20px;
+    line-height: 1.5;
 }
-.footer{
-    @include flex-center;
-    background-color: $color-terciario;
-    color: $color-beige;
-    padding: 8px;
+
+.header {
+    background: rgba(10, 28, 58, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 2rem 1rem;
+    text-align: center;
+    border-bottom: 3px solid $color-secundario;
+    margin-bottom: 2rem;
+
+    .header-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    i {
+        font-size: 3rem;
+        color: $color-secundario;
+        margin-bottom: 1rem;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+        background: linear-gradient(135deg, $color-beige, $color-secundario);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
 }
-.contenedor{
-    padding: 20px;
+
+.contenedor {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
 }
-.grid-eventos{
+
+.grid-eventos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    gap: 2rem;
+    margin-top: 1rem;
 
-    @include responsive(1024){
+    @include responsive(1024px) {
         grid-template-columns: repeat(2, 1fr);
     }
-    @include responsive(600px){
+
+    @include responsive(640px) {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 }
-.card{
-    background-color: $color-terciario;
-    padding: 15px;
-    border-radius: 10px;
-    text-align: center;
 
-    h3{
-        color: $color-beige;
+.card {
+    background: $color-blanco;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: $sombra-suave;
+    transition: $transicion;
+    transform: translateY(0);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: $sombra-hover;
     }
-    
+
+    .card-img {
+        @include card-icon;
+        margin-top: 2rem;
+        background: rgba($color-secundario, 0.15);
+        
+        i {
+            font-size: 3rem;
+            color: $color-secundario;
+        }
+    }
+
+    .card-info {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    h3 {
+        color: $color-primario;
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        font-weight: 700;
+    }
+
+    .descripcion {
+        color: lighten($color-primario, 20%);
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+    }
+
+    .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: $color-terciario;
+        margin: 1rem 0;
+        border-top: 1px solid $color-gris-claro;
+        padding-top: 0.75rem;
+
+        span i {
+            margin-right: 5px;
+            color: $color-secundario;
+        }
+    }
+
+    .btn-detalle {
+        @include boton;
+        margin-top: auto;
+        background-color: $color-secundario;
+        color: $color-primario;
+    }
+}
+
+.footer {
+    background: darken($color-primario, 5%);
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba($color-secundario, 0.3);
+    margin-top: 2rem;
+
+    p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-bottom: 1rem;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+
+        a {
+            color: $color-beige;
+            font-size: 1.2rem;
+            transition: $transicion;
+
+            &:hover {
+                color: $color-secundario;
+                transform: translateY(-3px);
+            }
+        }
+    }
+}
+
+// Modal moderno
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+
+    .modal-contenido {
+        background: $color-blanco;
+        border-radius: 32px;
+        max-width: 500px;
+        width: 90%;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        animation: modalFadeIn 0.3s;
+        color: $color-primario;
+
+        .cerrar {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+            transition: $transicion;
+
+            &:hover {
+                color: $color-acento;
+            }
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: $color-secundario;
+        }
+
+        p {
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        button {
+            @include boton;
+            background-color: $color-terciario;
+            color: white;
+            
+            &:hover {
+                background-color: lighten($color-terciario, 10%);
+            }
+        }
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }

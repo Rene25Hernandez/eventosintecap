@@ -1,25 +1,47 @@
-@mixin flex-center{
+@mixin flex-center {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-@mixin boton{
+@mixin boton {
     background-color: $color-secundario;
-    color: $color-terciario;
+    color: $color-primario;
     border: none;
-    padding: 10px;
+    padding: 12px 20px;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: $transicion;
+    width: 100%;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 
-    &:hover{
-        background-color: $color-beige;
+    &:hover {
+        background-color: darken($color-secundario, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba($color-secundario, 0.4);
     }
 }
 
-@mixin responsive($size){
-    @media(max-width: $size){
+@mixin responsive($size) {
+    @media (max-width: $size) {
         @content;
     }
+}
 
+// Mixin para imagen de card con ícono
+@mixin card-icon {
+    font-size: 3rem;
+    color: $color-secundario;
+    background: rgba($color-secundario, 0.1);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    @include flex-center;
+    margin: 0 auto 1rem;
+    transition: $transicion;
 }
